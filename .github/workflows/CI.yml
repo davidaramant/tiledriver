@@ -23,8 +23,11 @@ jobs:
       with:
         dotnet-version: 11.0.x
     - name: Restore dependencies
-      run: dotnet restore src/Tiledriver.slnx
+      working-directory: ./src
+      run: dotnet restore Tiledriver.slnx
     - name: Build
-      run: dotnet build --no-restore --configuration Release src/Tiledriver.slnx
+      working-directory: ./src
+      run: dotnet build --no-restore --configuration Release Tiledriver.slnx
     - name: Test
-      run: dotnet test --no-build --configuration Release --verbosity normal src/Tiledriver.slnx
+      working-directory: ./src
+      run: dotnet test --no-build --configuration Release --verbosity normal Tiledriver.slnx
