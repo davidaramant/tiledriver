@@ -10,7 +10,6 @@ using Tiledriver.Utils.Images;
 
 namespace Tiledriver.ManualTests;
 
-[TestFixture]
 public sealed class CaveGenerationVisualization
 {
 	private const int ImageScale = 10;
@@ -57,7 +56,7 @@ public sealed class CaveGenerationVisualization
 
 		void LogProgress(string msg)
 		{
-			TestContext.Progress.WriteLine($"{totalTime.Elapsed}: {msg} (step time {stepTime.Elapsed})");
+			Console.WriteLine($@"{totalTime.Elapsed}: {msg} (step time {stepTime.Elapsed})");
 			stepTime.Restart();
 		}
 

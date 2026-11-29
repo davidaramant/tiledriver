@@ -6,7 +6,6 @@ using Tiledriver.Utils.Images;
 
 namespace Tiledriver.ManualTests;
 
-[TestFixture]
 public sealed class PolygonTerrainVisualization() : BaseVisualization("Polygon Terrain")
 {
 	[Test, Explicit]

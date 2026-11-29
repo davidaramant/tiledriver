@@ -6,7 +6,6 @@ using Tiledriver.Utils.Images;
 
 namespace Tiledriver.ManualTests;
 
-[TestFixture]
 public sealed class CellularAutomataVisualization() : BaseVisualization("Cellular Automata")
 {
 	[Test, Explicit]

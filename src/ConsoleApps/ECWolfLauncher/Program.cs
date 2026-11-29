@@ -176,7 +176,7 @@ sealed class Program
 		}
 		finally
 		{
-			Console.WriteLine("Press Enter to continue...");
+			Console.WriteLine(@"Press Enter to continue...");
 			Console.ReadLine();
 		}
 	}
@@ -291,7 +291,7 @@ sealed class Program
 			return filename;
 		}
 
-		Console.WriteLine("Loading maps...");
+		Console.WriteLine(@"Loading maps...");
 		var maps = Directory
 			.EnumerateFiles(metaMapsInputPath)
 			.Where(path => goodMaps.Contains(GetRawMapName(path)))
@@ -383,7 +383,7 @@ sealed class Program
 		{
 			var actualType = MapNameComparer.DetermineType(name);
 
-			Console.WriteLine($"Checking type for ({name})...");
+			Console.WriteLine($@"Checking type for ({name})...");
 			Console.WriteLine(
 				actualType != expectedType
 					? $"  FAILED!\n  Expected:\t{expectedType}\n  Actual:\t{actualType}"
@@ -416,7 +416,7 @@ sealed class Program
 
 		void TestComparison(string x, string y, int expected)
 		{
-			Console.WriteLine($"Testing comparison for ({x}) and ({y})...");
+			Console.WriteLine($@"Testing comparison for ({x}) and ({y})...");
 			var actual = new MapNameComparer().Compare(x, y);
 			Console.WriteLine(actual != expected ? $"  FAILED!\n  Expected {expected} but got {actual}" : "  Passed!");
 		}
@@ -747,7 +747,7 @@ sealed class Program
 			outputPath
 		);
 
-		Console.WriteLine("Done!");
+		Console.WriteLine(@"Done!");
 		Console.ReadKey();
 	}
 

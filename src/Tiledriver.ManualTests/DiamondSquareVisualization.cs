@@ -34,7 +34,6 @@ public sealed record InitialCorners
 	}
 }
 
-[TestFixture]
 public sealed class DiamondSquareVisualization() : BaseVisualization("Diamond Square")
 {
 	[Test, Explicit]

@@ -10,7 +10,6 @@ using Tiledriver.Settings;
 
 namespace Tiledriver.ManualTests;
 
-[TestFixture]
 public sealed class DoomDemoMaps
 {
 	private readonly DirectoryInfo _dirInfo = OutputLocation.CreateDirectory("Doom Demo Maps");

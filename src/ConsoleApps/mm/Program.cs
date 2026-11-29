@@ -88,6 +88,6 @@ sealed class Program
 		var imagePath = Path.Combine(Path.GetDirectoryName(opts.InputMapPath)!, imageName);
 		MetaMapImageExporter.Export(map, PickPalette(opts.Theme), imagePath, scale: opts.Scale);
 
-		Console.WriteLine($"Wrote {imagePath} with color theme {opts.Theme} at scale {opts.Scale}x.");
+		Console.WriteLine($@"Wrote {imagePath} with color theme {opts.Theme} at scale {opts.Scale}x.");
 	}
 }

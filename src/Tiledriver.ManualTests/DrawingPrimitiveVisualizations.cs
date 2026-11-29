@@ -4,11 +4,12 @@ using Tiledriver.Rendering;
 
 namespace Tiledriver.ManualTests;
 
-[TestFixture]
 public sealed class DrawingPrimitiveVisualizations() : BaseVisualization("Drawing Primitives")
 {
 	[Test, Explicit]
-	public void Lines([Values] bool smooth)
+	[Arguments(true)]
+	[Arguments(false)]
+	public void Lines(bool smooth)
 	{
 		const int size = 256;
 		const int stepSize = size / 32;

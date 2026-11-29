@@ -7,7 +7,6 @@ using Tiledriver.Utils.Images;
 
 namespace Tiledriver.ManualTests;
 
-[TestFixture]
 public class ConnectedComponentLabelingVisualization
 {
 	private readonly DirectoryInfo _dirInfo = OutputLocation.CreateDirectory("Connected Component Labeling");

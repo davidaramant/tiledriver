@@ -11,7 +11,6 @@ using Tiledriver.Settings;
 
 namespace Tiledriver.ManualTests;
 
-[TestFixture]
 public class WolfensteinDemoMaps
 {
 	private readonly DirectoryInfo _dirInfo = OutputLocation.CreateDirectory("Wolf3D Demo Maps");

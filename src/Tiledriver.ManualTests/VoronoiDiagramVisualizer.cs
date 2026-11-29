@@ -4,7 +4,6 @@ using Tiledriver.Utils.Images;
 
 namespace Tiledriver.ManualTests;
 
-[TestFixture]
 public sealed class VoronoiDiagramVisualizer() : BaseVisualization("Voronoi Diagrams")
 {
 	[Test, Explicit]

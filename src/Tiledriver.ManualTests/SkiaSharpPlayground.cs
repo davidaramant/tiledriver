@@ -4,7 +4,6 @@ using Tiledriver.Utils.Images;
 
 namespace Tiledriver.ManualTests;
 
-[TestFixture]
 public sealed class SkiaSharpPlayground
 {
 	private readonly DirectoryInfo _dirInfo = OutputLocation.CreateDirectory("SkiaSharp Playground");

@@ -10,7 +10,6 @@ using Tiledriver.Utils.Images;
 
 namespace Tiledriver.ManualTests;
 
-[TestFixture]
 public class LightTracerVisualization
 {
 	private readonly DirectoryInfo _dirInfo = OutputLocation.CreateDirectory("Light Tracer");

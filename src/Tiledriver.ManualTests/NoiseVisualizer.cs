@@ -5,7 +5,6 @@ using Tiledriver.Utils.Noise;
 
 namespace Tiledriver.ManualTests;
 
-[TestFixture]
 public sealed class NoiseVisualizer() : BaseVisualization("Noise")
 {
 	[Test, Explicit]
