@@ -52,8 +52,8 @@ public static class ConfigLoader
 		var serialized = File.ReadAllText(filePath);
 
 		return JsonSerializer.Deserialize<T>(
-				serialized,
-				new JsonSerializerOptions { PropertyNameCaseInsensitive = true }
-			) ?? throw new ArgumentException($"Bad format for {Path.GetFileName(filePath)}");
+			serialized,
+			new JsonSerializerOptions { PropertyNameCaseInsensitive = true }
+		) ?? throw new ArgumentException($"Bad format for {Path.GetFileName(filePath)}");
 	}
 }

@@ -6,8 +6,8 @@ static class CurrentLibraryInfo
 {
 	private static readonly Lazy<(string Name, Version Version)> Info = new(() =>
 	{
-		var currentAssembly =
-			Assembly.GetAssembly(typeof(CurrentLibraryInfo)) ?? throw new Exception("Can't find this assembly?!");
+		var currentAssembly = Assembly.GetAssembly(typeof(CurrentLibraryInfo))
+			?? throw new Exception("Can't find this assembly?!");
 
 		var assemblyName = currentAssembly.GetName();
 

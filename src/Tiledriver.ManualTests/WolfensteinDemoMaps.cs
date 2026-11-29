@@ -88,9 +88,8 @@ public class WolfensteinDemoMaps
 					new Marker("S_START"),
 					new DataLump("CRYSTAL", Resource.crystal),
 					new Marker("S_END"),
-					DataLump.ReadFromStream(
-						"TEXTURES",
-						stream => TexturesWriter.Write(textureQueue.Definitions, stream)
+					DataLump.ReadFromStream("TEXTURES", stream =>
+						TexturesWriter.Write(textureQueue.Definitions, stream)
 					),
 					new DataLump(
 						"DECORATE",

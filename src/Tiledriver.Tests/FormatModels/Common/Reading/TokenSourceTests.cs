@@ -18,10 +18,8 @@ public sealed class TokenSourceTests
 			new IdentifierToken(FilePosition.StartOfFile, "id2"),
 		};
 
-		var stream = new TokenSource(
-			tokens,
-			Mock.Of<IResourceProvider>(),
-			reader => throw new Exception("Shouldn't be called")
+		var stream = new TokenSource(tokens, Mock.Of<IResourceProvider>(), reader =>
+			throw new Exception("Shouldn't be called")
 		);
 
 		var actualTokens = stream.ToArray();

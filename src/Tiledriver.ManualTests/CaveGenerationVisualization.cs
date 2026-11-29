@@ -27,13 +27,10 @@ public sealed class CaveGenerationVisualization
 		const bool visualizeProcess = false;
 		const string folderName = "Cave Seeds";
 
-		Parallel.ForEach(
-			Enumerable.Range(0, 100),
-			seed =>
-			{
-				CreateCave(seed, folderName, visualizeProcess);
-			}
-		);
+		Parallel.ForEach(Enumerable.Range(0, 100), seed =>
+		{
+			CreateCave(seed, folderName, visualizeProcess);
+		});
 	}
 
 	[Test, Explicit]
@@ -109,9 +106,8 @@ public sealed class CaveGenerationVisualization
 			.Where(area => area.Area > 64)
 			.ToArray();
 
-		var denoised = new CellBoard(
-			trimmed.Dimensions,
-			pos => aliveAreas.Any(a => a.Contains(pos)) ? CellType.Alive : CellType.Dead
+		var denoised = new CellBoard(trimmed.Dimensions, pos =>
+			aliveAreas.Any(a => a.Contains(pos)) ? CellType.Alive : CellType.Dead
 		);
 
 		Save(denoised, $"{step++}. denoised", 1);
@@ -136,17 +132,14 @@ public sealed class CaveGenerationVisualization
 		var numLevels = 6;
 		var levelSize = largestDistance / numLevels;
 
-		using var interiorImg = GenericVisualizer.RenderPalette(
-			dimensions,
-			getColor: p =>
+		using var interiorImg = GenericVisualizer.RenderPalette(dimensions, getColor: p =>
+		{
+			if (interiorDistances.TryGetValue(p, out int d))
 			{
-				if (interiorDistances.TryGetValue(p, out int d))
-				{
-					return SKColor.FromHsv(0, (1 - ((d / levelSize) / (float)numLevels)) * 100, 100);
-				}
-				return SKColors.Black;
+				return SKColor.FromHsv(0, (1 - ((d / levelSize) / (float)numLevels)) * 100, 100);
 			}
-		);
+			return SKColors.Black;
+		});
 
 		SaveImage(interiorImg, $"{step++}. interior");
 	}
@@ -268,17 +261,14 @@ public sealed class CaveGenerationVisualization
 
 		var distanceToEdge = largestComponent.DetermineInteriorEdgeDistance(Neighborhood.VonNeumann);
 
-		using var interiorImg = GenericVisualizer.RenderPalette(
-			dimensions,
-			getColor: p =>
-			{
-				if (!largestComponent.Contains(p))
-					return SKColors.DarkSlateBlue;
-				if (distanceToEdge.TryGetValue(p, out int d) && d == 0)
-					return SKColors.Gray;
-				return SKColors.White;
-			}
-		);
+		using var interiorImg = GenericVisualizer.RenderPalette(dimensions, getColor: p =>
+		{
+			if (!largestComponent.Contains(p))
+				return SKColors.DarkSlateBlue;
+			if (distanceToEdge.TryGetValue(p, out int d) && d == 0)
+				return SKColors.Gray;
+			return SKColors.White;
+		});
 
 		step++;
 		if (visualizeProcess)

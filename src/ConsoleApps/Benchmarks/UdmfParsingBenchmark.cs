@@ -20,11 +20,10 @@ public class UdmfParsingBenchmark
 	{
 		string projectDirectory = FindProjectDirectory();
 		string udmfDirectory = Path.Combine(projectDirectory, "Udmf");
-		string largestTextMapPath =
-			Directory
-				.EnumerateFiles(udmfDirectory, "*.txt", SearchOption.TopDirectoryOnly)
-				.OrderByDescending(path => new FileInfo(path).Length)
-				.FirstOrDefault()
+		string largestTextMapPath = Directory
+			.EnumerateFiles(udmfDirectory, "*.txt", SearchOption.TopDirectoryOnly)
+			.OrderByDescending(path => new FileInfo(path).Length)
+			.FirstOrDefault()
 			?? throw new InvalidOperationException($"No .txt files were found in '{udmfDirectory}'.");
 
 		_udmfBytes = File.ReadAllBytes(largestTextMapPath);

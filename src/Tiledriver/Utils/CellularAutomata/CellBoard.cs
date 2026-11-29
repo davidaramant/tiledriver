@@ -123,9 +123,8 @@ public sealed class CellBoard : IBox
 			{
 				for (int col = 0; col < Width; col++)
 				{
-					currentBoard[row, col] = isNextGenAlive(
-						previousBoard[row, col],
-						radius => CountAliveNeighbors(previousBoard, row, col, radius)
+					currentBoard[row, col] = isNextGenAlive(previousBoard[row, col], radius =>
+						CountAliveNeighbors(previousBoard, row, col, radius)
 					)
 						? CellType.Alive
 						: CellType.Dead;

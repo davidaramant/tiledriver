@@ -19,30 +19,27 @@ public sealed class NoiseVisualizer() : BaseVisualization("Noise")
 
 		double[] frequencies = [5, 10, 50, 100];
 
-		Parallel.ForEach(
-			frequencies,
-			frequency =>
+		Parallel.ForEach(frequencies, frequency =>
+		{
+			using var image = new FastImage(width, height);
+
+			for (int y = 0; y < height; y++)
 			{
-				using var image = new FastImage(width, height);
-
-				for (int y = 0; y < height; y++)
+				for (int x = 0; x < width; x++)
 				{
-					for (int x = 0; x < width; x++)
-					{
-						double nx = (double)x / width - 0.5;
-						double ny = (double)y / height - 0.5;
-						var noise = (NoiseGenerator.Generate2D(frequency * nx, frequency * ny) + 1) / 2f;
+					double nx = (double)x / width - 0.5;
+					double ny = (double)y / height - 0.5;
+					var noise = (NoiseGenerator.Generate2D(frequency * nx, frequency * ny) + 1) / 2f;
 
-						// h: 0 - 360
-						// s: 0 - 100
-						// v: 0 - 100
-						image.SetColor(x, y, SKColor.FromHsv(0, 0, noise * 100));
-					}
+					// h: 0 - 360
+					// s: 0 - 100
+					// v: 0 - 100
+					image.SetColor(x, y, SKColor.FromHsv(0, 0, noise * 100));
 				}
-
-				SaveImage(image, $"{prefix} - frequency {frequency}.png");
 			}
-		);
+
+			SaveImage(image, $"{prefix} - frequency {frequency}.png");
+		});
 	}
 
 	[Test, Explicit]
@@ -61,43 +58,40 @@ public sealed class NoiseVisualizer() : BaseVisualization("Noise")
 			[new(2, 1), new(4, 0.5), new(8, 0.25), new(16, 0.125)],
 		];
 
-		Parallel.ForEach(
-			octaveSets,
-			octaves =>
+		Parallel.ForEach(octaveSets, octaves =>
+		{
+			var amSum = octaves.Select(o => o.Amplitude).Sum();
+
+			using var image = new FastImage(width, height);
+
+			for (int y = 0; y < height; y++)
 			{
-				var amSum = octaves.Select(o => o.Amplitude).Sum();
-
-				using var image = new FastImage(width, height);
-
-				for (int y = 0; y < height; y++)
+				for (int x = 0; x < width; x++)
 				{
-					for (int x = 0; x < width; x++)
-					{
-						double nx = (double)x / width - 0.5;
-						double ny = (double)y / height - 0.5;
+					double nx = (double)x / width - 0.5;
+					double ny = (double)y / height - 0.5;
 
-						float elevation = (float)(
-							octaves
-								.Select(
-									(o, i) =>
-										o.Amplitude
-										* (NoiseGenerator.Generate2D(o.Frequency * nx, o.Frequency * ny, seed: i) + 1)
-										/ 2f
-								)
-								.Sum() / amSum
-						);
+					float elevation = (float)(
+						octaves
+							.Select(
+								(o, i) =>
+									o.Amplitude
+									* (NoiseGenerator.Generate2D(o.Frequency * nx, o.Frequency * ny, seed: i) + 1)
+									/ 2f
+							)
+							.Sum() / amSum
+					);
 
-						// h: 0 - 360
-						// s: 0 - 100
-						// v: 0 - 100
-						image.SetColor(x, y, SKColor.FromHsv(0, 0, elevation * 100));
-					}
+					// h: 0 - 360
+					// s: 0 - 100
+					// v: 0 - 100
+					image.SetColor(x, y, SKColor.FromHsv(0, 0, elevation * 100));
 				}
-
-				var description = string.Join(" - ", octaves.Select(o => $"f{o.Frequency:N} a{o.Amplitude:N3}"));
-				SaveImage(image, $"{prefix} - {description}.png", scale: 4);
 			}
-		);
+
+			var description = string.Join(" - ", octaves.Select(o => $"f{o.Frequency:N} a{o.Amplitude:N3}"));
+			SaveImage(image, $"{prefix} - {description}.png", scale: 4);
+		});
 	}
 
 	[Test, Explicit]
@@ -112,43 +106,40 @@ public sealed class NoiseVisualizer() : BaseVisualization("Noise")
 		IReadOnlyCollection<Octave> octaves = [new(5, 1), new(10, 0.5), new(20, 0.25), new(40, 0.125)];
 		IReadOnlyCollection<double> redistributionPowers = [1, 2, 3];
 
-		Parallel.ForEach(
-			redistributionPowers,
-			power =>
+		Parallel.ForEach(redistributionPowers, power =>
+		{
+			var amSum = octaves.Select(o => o.Amplitude).Sum();
+
+			using var image = new FastImage(width, height);
+
+			for (int y = 0; y < height; y++)
 			{
-				var amSum = octaves.Select(o => o.Amplitude).Sum();
-
-				using var image = new FastImage(width, height);
-
-				for (int y = 0; y < height; y++)
+				for (int x = 0; x < width; x++)
 				{
-					for (int x = 0; x < width; x++)
-					{
-						double nx = (double)x / width - 0.5;
-						double ny = (double)y / height - 0.5;
+					double nx = (double)x / width - 0.5;
+					double ny = (double)y / height - 0.5;
 
-						var e =
-							octaves
-								.Select(
-									(o, i) =>
-										o.Amplitude
-										* (NoiseGenerator.Generate2D(o.Frequency * nx, o.Frequency * ny, seed: i) + 1)
-										/ 2f
-								)
-								.Sum() / amSum;
+					var e =
+						octaves
+							.Select(
+								(o, i) =>
+									o.Amplitude
+									* (NoiseGenerator.Generate2D(o.Frequency * nx, o.Frequency * ny, seed: i) + 1)
+									/ 2f
+							)
+							.Sum() / amSum;
 
-						var elevation = (float)Math.Pow(e, power);
+					var elevation = (float)Math.Pow(e, power);
 
-						// h: 0 - 360
-						// s: 0 - 100
-						// v: 0 - 100
-						image.SetColor(x, y, SKColor.FromHsv(0, 0, elevation * 100));
-					}
+					// h: 0 - 360
+					// s: 0 - 100
+					// v: 0 - 100
+					image.SetColor(x, y, SKColor.FromHsv(0, 0, elevation * 100));
 				}
-
-				SaveImage(image, $"{prefix} - {power:N2}.png", scale: 4);
 			}
-		);
+
+			SaveImage(image, $"{prefix} - {power:N2}.png", scale: 4);
+		});
 	}
 
 	[Test, Explicit]

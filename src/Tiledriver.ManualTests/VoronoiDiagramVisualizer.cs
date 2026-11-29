@@ -123,60 +123,57 @@ public sealed class VoronoiDiagramVisualizer() : BaseVisualization("Voronoi Diag
 			select (Iterations: iterations, Strength: strength)
 		).ToList();
 
-		Parallel.ForEach(
-			combinations,
-			relaxArgs =>
+		Parallel.ForEach(combinations, relaxArgs =>
+		{
+			VoronoiPlane plane = new VoronoiPlane(0, 0, width, height);
+
+			plane.GenerateRandomSites(numberOfSites, random: new SeededRandomNumberGenerator(0));
+
+			plane.Tessellate();
+
+			List<VoronoiEdge> edges = plane.Relax(relaxArgs.Iterations, relaxArgs.Strength);
+
+			var bitmap = new SKBitmap(width, height);
+			using var canvas = new SKCanvas(bitmap);
+			canvas.Clear(SKColors.White);
+
+			foreach (var edge in edges)
 			{
-				VoronoiPlane plane = new VoronoiPlane(0, 0, width, height);
-
-				plane.GenerateRandomSites(numberOfSites, random: new SeededRandomNumberGenerator(0));
-
-				plane.Tessellate();
-
-				List<VoronoiEdge> edges = plane.Relax(relaxArgs.Iterations, relaxArgs.Strength);
-
-				var bitmap = new SKBitmap(width, height);
-				using var canvas = new SKCanvas(bitmap);
-				canvas.Clear(SKColors.White);
-
-				foreach (var edge in edges)
-				{
-					canvas.DrawLine(
-						(float)edge.Start.X,
-						(float)edge.Start.Y,
-						(float)edge.End.X,
-						(float)edge.End.Y,
-						new SKPaint { Color = SKColors.Black, StrokeWidth = 1 }
-					);
-				}
-
-				using var image = FastImage.WrapSKBitmap(bitmap);
-
-				SaveImage(
-					image,
-					$"{prefix} - delaunay {false} - iterations {relaxArgs.Iterations}  - factor {relaxArgs.Strength:N2}"
-				);
-
-				foreach (var edge in edges)
-				{
-					if (edge.Right is not null && edge.Left is not null)
-					{
-						canvas.DrawLine(
-							(float)edge.Right.X,
-							(float)edge.Right.Y,
-							(float)edge.Left.X,
-							(float)edge.Left.Y,
-							new SKPaint { Color = SKColors.Red, StrokeWidth = 1 }
-						);
-					}
-				}
-
-				SaveImage(
-					image,
-					$"{prefix} - delaunay {true} - iterations {relaxArgs.Iterations}  - factor {relaxArgs.Strength:N2}"
+				canvas.DrawLine(
+					(float)edge.Start.X,
+					(float)edge.Start.Y,
+					(float)edge.End.X,
+					(float)edge.End.Y,
+					new SKPaint { Color = SKColors.Black, StrokeWidth = 1 }
 				);
 			}
-		);
+
+			using var image = FastImage.WrapSKBitmap(bitmap);
+
+			SaveImage(
+				image,
+				$"{prefix} - delaunay {false} - iterations {relaxArgs.Iterations}  - factor {relaxArgs.Strength:N2}"
+			);
+
+			foreach (var edge in edges)
+			{
+				if (edge.Right is not null && edge.Left is not null)
+				{
+					canvas.DrawLine(
+						(float)edge.Right.X,
+						(float)edge.Right.Y,
+						(float)edge.Left.X,
+						(float)edge.Left.Y,
+						new SKPaint { Color = SKColors.Red, StrokeWidth = 1 }
+					);
+				}
+			}
+
+			SaveImage(
+				image,
+				$"{prefix} - delaunay {true} - iterations {relaxArgs.Iterations}  - factor {relaxArgs.Strength:N2}"
+			);
+		});
 	}
 
 	[Test, Explicit]
@@ -192,63 +189,56 @@ public sealed class VoronoiDiagramVisualizer() : BaseVisualization("Voronoi Diag
 		const int relaxIterations = 3;
 		const float relaxStrength = 0.25f;
 
-		Parallel.ForEach(
-			[PointGenerationMethod.Uniform, PointGenerationMethod.Gaussian],
-			pointGenerationMethod =>
-			{
-				VoronoiPlane plane = new VoronoiPlane(0, 0, width, height);
+		Parallel.ForEach([PointGenerationMethod.Uniform, PointGenerationMethod.Gaussian], pointGenerationMethod =>
+		{
+			VoronoiPlane plane = new VoronoiPlane(0, 0, width, height);
 
-				plane.GenerateRandomSites(
-					numberOfSites,
-					pointGenerationMethod,
-					random: new SeededRandomNumberGenerator(0)
+			plane.GenerateRandomSites(numberOfSites, pointGenerationMethod, random: new SeededRandomNumberGenerator(0));
+
+			plane.Tessellate();
+
+			plane.Relax(relaxIterations, relaxStrength);
+
+			var sites = plane.Sites.Where(s => !s.SkippedAsDuplicate).ToList();
+
+			var meshBitmap = new SKBitmap(width, height);
+			using var meshCanvas = new SKCanvas(meshBitmap);
+
+			for (int index = 0; index < sites.Count; index++)
+			{
+				var site = sites[index];
+				var points = site.ClockwisePoints.Select(p => new SKPoint((float)p.X, (float)p.Y)).ToArray();
+				using var pathBuilder = new SKPathBuilder();
+				pathBuilder.AddPoly(points, close: true);
+				using var path = pathBuilder.Detach();
+				meshCanvas.DrawPath(
+					path,
+					new SKPaint
+					{
+						// Golden angle spacing ensures maximally distinct, evenly distributed hues
+						Color = SKColor.FromHsv(
+							(index * 137.508f) % 360f,
+							70f + (index % 4) * 10f,
+							75f + (index % 3) * 8f
+						),
+						Style = SKPaintStyle.Fill,
+					}
 				);
 
-				plane.Tessellate();
-
-				plane.Relax(relaxIterations, relaxStrength);
-
-				var sites = plane.Sites.Where(s => !s.SkippedAsDuplicate).ToList();
-
-				var meshBitmap = new SKBitmap(width, height);
-				using var meshCanvas = new SKCanvas(meshBitmap);
-
-				for (int index = 0; index < sites.Count; index++)
-				{
-					var site = sites[index];
-					var points = site.ClockwisePoints.Select(p => new SKPoint((float)p.X, (float)p.Y)).ToArray();
-					using var pathBuilder = new SKPathBuilder();
-					pathBuilder.AddPoly(points, close: true);
-					using var path = pathBuilder.Detach();
-					meshCanvas.DrawPath(
-						path,
-						new SKPaint
-						{
-							// Golden angle spacing ensures maximally distinct, evenly distributed hues
-							Color = SKColor.FromHsv(
-								(index * 137.508f) % 360f,
-								70f + (index % 4) * 10f,
-								75f + (index % 3) * 8f
-							),
-							Style = SKPaintStyle.Fill,
-						}
-					);
-
-					meshCanvas.DrawPoint(
-						new SKPoint((float)site.X, (float)site.Y),
-						new SKPaint
-						{
-							Color = SKColors.Black,
-							Style = SKPaintStyle.Fill,
-							StrokeWidth = 3,
-						}
-					);
-				}
-
-				using var meshImage = FastImage.WrapSKBitmap(meshBitmap);
-
-				SaveImage(meshImage, $"{prefix} - {pointGenerationMethod}");
+				meshCanvas.DrawPoint(
+					new SKPoint((float)site.X, (float)site.Y),
+					new SKPaint
+					{
+						Color = SKColors.Black,
+						Style = SKPaintStyle.Fill,
+						StrokeWidth = 3,
+					}
+				);
 			}
-		);
+
+			using var meshImage = FastImage.WrapSKBitmap(meshBitmap);
+
+			SaveImage(meshImage, $"{prefix} - {pointGenerationMethod}");
+		});
 	}
 }

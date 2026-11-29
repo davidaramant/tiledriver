@@ -43,32 +43,29 @@ public sealed class DiamondSquareVisualization() : BaseVisualization("Diamond Sq
 		const string prefix = "bw";
 		DeleteImages(prefix);
 
-		Parallel.ForEach(
-			[0.1, 0.3, 0.5, 0.7, 0.9],
-			h =>
+		Parallel.ForEach([0.1, 0.3, 0.5, 0.7, 0.9], h =>
+		{
+			var map = GenerateDiamondSquareMap(
+				n: 9,
+				h: h,
+				initialCorners: new InitialCorners(topLeft: 0, topRight: 1, bottomLeft: 1, bottomRight: 0),
+				random: new Random(0)
+			);
+
+			using var image = new FastImage(map.GetLength(0), map.GetLength(1));
+			for (int y = 0; y < map.GetLength(0); y++)
 			{
-				var map = GenerateDiamondSquareMap(
-					n: 9,
-					h: h,
-					initialCorners: new InitialCorners(topLeft: 0, topRight: 1, bottomLeft: 1, bottomRight: 0),
-					random: new Random(0)
-				);
-
-				using var image = new FastImage(map.GetLength(0), map.GetLength(1));
-				for (int y = 0; y < map.GetLength(0); y++)
+				for (int x = 0; x < map.GetLength(1); x++)
 				{
-					for (int x = 0; x < map.GetLength(1); x++)
-					{
-						var value = map[y, x];
-						if (value is < 0 or > 1)
-							throw new InvalidOperationException("Map value out of range [0, 1]");
-						image.SetColor(x, y, SKColor.FromHsv(0, 0, (float)value * 100));
-					}
+					var value = map[y, x];
+					if (value is < 0 or > 1)
+						throw new InvalidOperationException("Map value out of range [0, 1]");
+					image.SetColor(x, y, SKColor.FromHsv(0, 0, (float)value * 100));
 				}
-
-				SaveImage(image, $"{prefix} - h {h:N1}.png");
 			}
-		);
+
+			SaveImage(image, $"{prefix} - h {h:N1}.png");
+		});
 	}
 
 	private static double[,] GenerateDiamondSquareMap(

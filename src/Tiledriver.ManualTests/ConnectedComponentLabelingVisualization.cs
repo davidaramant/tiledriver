@@ -81,10 +81,9 @@ public class ConnectedComponentLabelingVisualization
 	public void DistanceToEdges()
 	{
 		var board = MakeBoard();
-		var largestComponent =
-			ConnectedAreaAnalyzer
-				.FindForegroundAreas(board.Dimensions, p => board[p] == CellType.Dead)
-				.MaxBy(component => component.Area)
+		var largestComponent = ConnectedAreaAnalyzer
+			.FindForegroundAreas(board.Dimensions, p => board[p] == CellType.Dead)
+			.MaxBy(component => component.Area)
 			?? throw new InvalidOperationException("This can't happen");
 
 		foreach (var neighborhood in new[] { Neighborhood.Moore, Neighborhood.VonNeumann })
@@ -99,9 +98,8 @@ public class ConnectedComponentLabelingVisualization
 				.Select(d => SKColor.FromHsv(0, 0, 100f * ((float)d / maxDistance)))
 				.ToArray();
 
-			var image = GenericVisualizer.RenderPalette(
-				board.Dimensions,
-				p => interiorInfo.TryGetValue(p, out var distance) ? palette[distance] : SKColors.DarkSlateGray
+			var image = GenericVisualizer.RenderPalette(board.Dimensions, p =>
+				interiorInfo.TryGetValue(p, out var distance) ? palette[distance] : SKColors.DarkSlateGray
 			);
 
 			SaveImage(image, $"Distance - {neighborhood} Neighborhood", scale: 5);

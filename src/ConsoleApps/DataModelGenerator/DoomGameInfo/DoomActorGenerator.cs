@@ -17,8 +17,8 @@ internal static class DoomActorGenerator
 		var assembly = Assembly.GetExecutingAssembly();
 		var resourceName = "Tiledriver.DataModelGenerator.DoomGameInfo.DoomActors.txt";
 
-		using Stream stream =
-			assembly.GetManifestResourceStream(resourceName) ?? throw new Exception($"Could not find {resourceName}");
+		using Stream stream = assembly.GetManifestResourceStream(resourceName)
+			?? throw new Exception($"Could not find {resourceName}");
 		using StreamReader reader = new(stream);
 
 		var categories = DoomActorParser.ParseCategories(reader);

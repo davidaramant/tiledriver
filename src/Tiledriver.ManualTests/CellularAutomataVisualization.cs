@@ -22,25 +22,22 @@ public sealed class CellularAutomataVisualization() : BaseVisualization("Cellula
 			select (seed, size, probAlive)
 		).ToArray();
 
-		Parallel.ForEach(
-			trials,
-			trial =>
-			{
-				var random = new Random(trial.seed);
+		Parallel.ForEach(trials, trial =>
+		{
+			var random = new Random(trial.seed);
 
-				var board = new CellBoard(new Size(trial.size, trial.size))
-					.Fill(random, probabilityAlive: trial.probAlive)
-					.MakeBorderAlive(thickness: 1)
-					.GenerateStandardCave()
-					.TrimToLargestDeadArea()
-					.ScaleAndSmooth()
-					.ScaleAndSmooth();
+			var board = new CellBoard(new Size(trial.size, trial.size))
+				.Fill(random, probabilityAlive: trial.probAlive)
+				.MakeBorderAlive(thickness: 1)
+				.GenerateStandardCave()
+				.TrimToLargestDeadArea()
+				.ScaleAndSmooth()
+				.ScaleAndSmooth();
 
-				using var img = Visualize(board, showOnlyLargestArea: false);
+			using var img = Visualize(board, showOnlyLargestArea: false);
 
-				SaveImage(img, $"{prefix} - Size {trial.size} - ProbAlive {trial.probAlive:F2} - Seed {trial.seed}");
-			}
-		);
+			SaveImage(img, $"{prefix} - Size {trial.size} - ProbAlive {trial.probAlive:F2} - Seed {trial.seed}");
+		});
 	}
 
 	[Test, Explicit]
@@ -101,37 +98,33 @@ public sealed class CellularAutomataVisualization() : BaseVisualization("Cellula
 		).ToArray();
 		// Decent islands: size 32, probAlive 0.48
 
-		Parallel.ForEach(
-			trials,
-			trial =>
-			{
-				var random = new Random(trial.seed);
+		Parallel.ForEach(trials, trial =>
+		{
+			var random = new Random(trial.seed);
 
-				var board = new CellBoard(new Size(trial.size, trial.size))
-					.Fill(random, probabilityAlive: trial.probAlive)
-					.MakeBorderAlive(thickness: 1)
-					.GenerateStandardCave();
+			var board = new CellBoard(new Size(trial.size, trial.size))
+				.Fill(random, probabilityAlive: trial.probAlive)
+				.MakeBorderAlive(thickness: 1)
+				.GenerateStandardCave();
 
-				using var img = Visualize(board, showOnlyLargestArea: false);
+			using var img = Visualize(board, showOnlyLargestArea: false);
 
-				SaveImage(
-					img,
-					$"{prefix} - Size {trial.size} - ProbAlive {trial.probAlive:F2} - Seed {trial.seed}",
-					scale: 20
-				);
-			}
-		);
+			SaveImage(
+				img,
+				$"{prefix} - Size {trial.size} - ProbAlive {trial.probAlive:F2} - Seed {trial.seed}",
+				scale: 20
+			);
+		});
 	}
 
 	static IFastImage Visualize(CellBoard board, bool showOnlyLargestArea)
 	{
 		if (showOnlyLargestArea)
 		{
-			var (area, size) =
-				ConnectedAreaAnalyzer
-					.FindForegroundAreas(board.Dimensions, p => board[p] == CellType.Dead)
-					.MaxBy(component => component.Area)
-					?.TrimExcess(1)
+			var (area, size) = ConnectedAreaAnalyzer
+				.FindForegroundAreas(board.Dimensions, p => board[p] == CellType.Dead)
+				.MaxBy(component => component.Area)
+				?.TrimExcess(1)
 				?? throw new InvalidOperationException("This can't happen");
 
 			return GenericVisualizer.RenderBinary(

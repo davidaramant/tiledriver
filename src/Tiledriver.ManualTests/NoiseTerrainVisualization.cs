@@ -105,63 +105,57 @@ public sealed class NoiseTerrainVisualization() : BaseVisualization("Noise Terra
 
 		IReadOnlyCollection<double> mixes = [0.5, 0.55, 0.6];
 
-		Parallel.ForEach(
-			mixes,
-			mix =>
+		Parallel.ForEach(mixes, mix =>
+		{
+			var amSum = octaves.Select(o => o.Amplitude).Sum();
+
+			using var image = new FastImage(width, height);
+
+			for (int y = 0; y < height; y++)
 			{
-				var amSum = octaves.Select(o => o.Amplitude).Sum();
-
-				using var image = new FastImage(width, height);
-
-				for (int y = 0; y < height; y++)
+				for (int x = 0; x < width; x++)
 				{
-					for (int x = 0; x < width; x++)
-					{
-						double nx = 2d * x / width - 1;
-						double ny = 2d * y / height - 1;
+					double nx = 2d * x / width - 1;
+					double ny = 2d * y / height - 1;
 
-						// Square bump
-						var d = 1 - (1 - nx * nx) * (1 - ny * ny);
+					// Square bump
+					var d = 1 - (1 - nx * nx) * (1 - ny * ny);
 
-						var e =
-							octaves
-								.Select(
-									(o, i) =>
-										o.Amplitude
-										* (NoiseGenerator.Generate2D(o.Frequency * nx, o.Frequency * ny, seed: i) + 1)
-										/ 2f
-								)
-								.Sum() / amSum;
+					var e =
+						octaves
+							.Select(
+								(o, i) =>
+									o.Amplitude
+									* (NoiseGenerator.Generate2D(o.Frequency * nx, o.Frequency * ny, seed: i) + 1)
+									/ 2f
+							)
+							.Sum() / amSum;
 
-						var moisture =
-							octaves
-								.Select(
-									(o, i) =>
-										o.Amplitude
-										* (
-											NoiseGenerator.Generate2D(o.Frequency * nx, o.Frequency * ny, seed: i + 1)
-											+ 1
-										)
-										/ 2f
-								)
-								.Sum() / amSum;
+					var moisture =
+						octaves
+							.Select(
+								(o, i) =>
+									o.Amplitude
+									* (NoiseGenerator.Generate2D(o.Frequency * nx, o.Frequency * ny, seed: i + 1) + 1)
+									/ 2f
+							)
+							.Sum() / amSum;
 
-						e = double.Lerp(e, 1 - d, mix);
-						var elevation = (float)Math.Pow(e, power);
+					e = double.Lerp(e, 1 - d, mix);
+					var elevation = (float)Math.Pow(e, power);
 
-						var biome = GetBiome(elevation, (float)moisture);
-						var color = biome.ToColor();
+					var biome = GetBiome(elevation, (float)moisture);
+					var color = biome.ToColor();
 
-						// h: 0 - 360
-						// s: 0 - 100
-						// v: 0 - 100
-						image.SetColor(x, y, color);
-					}
+					// h: 0 - 360
+					// s: 0 - 100
+					// v: 0 - 100
+					image.SetColor(x, y, color);
 				}
-
-				SaveImage(image, $"{prefix} - {mix:N2}.png", scale: 2);
 			}
-		);
+
+			SaveImage(image, $"{prefix} - {mix:N2}.png", scale: 2);
+		});
 	}
 
 	[Test, Explicit]
@@ -179,72 +173,66 @@ public sealed class NoiseTerrainVisualization() : BaseVisualization("Noise Terra
 		var numBiomes = Enum.GetValues<Biome>().Length;
 		IReadOnlyCollection<int> terraceOptions = [2 * numBiomes, 3 * numBiomes, 4 * numBiomes];
 
-		Parallel.ForEach(
-			terraceOptions,
-			numTerraces =>
+		Parallel.ForEach(terraceOptions, numTerraces =>
+		{
+			var amSum = octaves.Select(o => o.Amplitude).Sum();
+
+			using var image = new FastImage(width, height);
+
+			for (int y = 0; y < height; y++)
 			{
-				var amSum = octaves.Select(o => o.Amplitude).Sum();
-
-				using var image = new FastImage(width, height);
-
-				for (int y = 0; y < height; y++)
+				for (int x = 0; x < width; x++)
 				{
-					for (int x = 0; x < width; x++)
+					double nx = 2d * x / width - 1;
+					double ny = 2d * y / height - 1;
+
+					// Square bump
+					var d = 1 - (1 - nx * nx) * (1 - ny * ny);
+
+					var e =
+						octaves
+							.Select(
+								(o, i) =>
+									o.Amplitude
+									* (NoiseGenerator.Generate2D(o.Frequency * nx, o.Frequency * ny, seed: i) + 1)
+									/ 2f
+							)
+							.Sum() / amSum;
+
+					var moisture =
+						octaves
+							.Select(
+								(o, i) =>
+									o.Amplitude
+									* (NoiseGenerator.Generate2D(o.Frequency * nx, o.Frequency * ny, seed: i + 1) + 1)
+									/ 2f
+							)
+							.Sum() / amSum;
+
+					e = double.Lerp(e, 1 - d, mix);
+					var elevation = (float)Math.Pow(e, power);
+
+					var step = (int)MathF.Round(elevation * numTerraces);
+					elevation = step / (float)numTerraces;
+
+					var biome = GetBiome(elevation, (float)moisture);
+					var color = biome.ToColor();
+
+					// Adjust even steps to create visible terrace banding
+					if (step % 2 == 0)
 					{
-						double nx = 2d * x / width - 1;
-						double ny = 2d * y / height - 1;
-
-						// Square bump
-						var d = 1 - (1 - nx * nx) * (1 - ny * ny);
-
-						var e =
-							octaves
-								.Select(
-									(o, i) =>
-										o.Amplitude
-										* (NoiseGenerator.Generate2D(o.Frequency * nx, o.Frequency * ny, seed: i) + 1)
-										/ 2f
-								)
-								.Sum() / amSum;
-
-						var moisture =
-							octaves
-								.Select(
-									(o, i) =>
-										o.Amplitude
-										* (
-											NoiseGenerator.Generate2D(o.Frequency * nx, o.Frequency * ny, seed: i + 1)
-											+ 1
-										)
-										/ 2f
-								)
-								.Sum() / amSum;
-
-						e = double.Lerp(e, 1 - d, mix);
-						var elevation = (float)Math.Pow(e, power);
-
-						var step = (int)MathF.Round(elevation * numTerraces);
-						elevation = step / (float)numTerraces;
-
-						var biome = GetBiome(elevation, (float)moisture);
-						var color = biome.ToColor();
-
-						// Adjust even steps to create visible terrace banding
-						if (step % 2 == 0)
-						{
-							color.ToHsv(out float h, out float s, out float v);
-							color = SKColor.FromHsv(h, Math.Max(0, s - 10), Math.Max(0, v - 10));
-						}
-
-						// h: 0 - 360
-						// s: 0 - 100
-						// v: 0 - 100
-						image.SetColor(x, y, color);
+						color.ToHsv(out float h, out float s, out float v);
+						color = SKColor.FromHsv(h, Math.Max(0, s - 10), Math.Max(0, v - 10));
 					}
-				}
 
-				SaveImage(image, $"{prefix} - terraces {numTerraces:D2}.png", scale: 2);
+					// h: 0 - 360
+					// s: 0 - 100
+					// v: 0 - 100
+					image.SetColor(x, y, color);
+				}
 			}
-		);
+
+			SaveImage(image, $"{prefix} - terraces {numTerraces:D2}.png", scale: 2);
+		});
 	}
 }

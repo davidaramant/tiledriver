@@ -15,9 +15,8 @@ public sealed class SkiaSharpPlayground
 	[Test, Explicit]
 	public void HsvColor()
 	{
-		using var img = GenericVisualizer.RenderPalette(
-			new Size(10, 10),
-			pos => SKColor.FromHsv(0, 100 * (pos.X / 10f), 100 * (pos.Y / 10f))
+		using var img = GenericVisualizer.RenderPalette(new Size(10, 10), pos =>
+			SKColor.FromHsv(0, 100 * (pos.X / 10f), 100 * (pos.Y / 10f))
 		);
 
 		Save(img, "HSV with Saturation x Value", scale: 20);
@@ -26,9 +25,8 @@ public sealed class SkiaSharpPlayground
 	[Test, Explicit]
 	public void HslColor()
 	{
-		using var img = GenericVisualizer.RenderPalette(
-			new Size(10, 10),
-			pos => SKColor.FromHsl(0, 100 * (pos.X / 10f), 100 * (pos.Y / 10f))
+		using var img = GenericVisualizer.RenderPalette(new Size(10, 10), pos =>
+			SKColor.FromHsl(0, 100 * (pos.X / 10f), 100 * (pos.Y / 10f))
 		);
 
 		Save(img, "HSL with Saturation x Luminosity", scale: 20);

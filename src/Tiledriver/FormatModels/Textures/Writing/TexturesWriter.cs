@@ -25,11 +25,8 @@ public static class TexturesWriter
 			.OpenBrace()
 			.OptionalLine("XScale", texture.XScale, 1)
 			.OptionalLine("YScale", texture.YScale, 1)
-			.OptionalLine(
-				nameof(texture.Offset),
-				texture.Offset,
-				new TextureOffset(),
-				offset => $"{offset.Horizontal}, {offset.Vertical}"
+			.OptionalLine(nameof(texture.Offset), texture.Offset, new TextureOffset(), offset =>
+				$"{offset.Horizontal}, {offset.Vertical}"
 			)
 			.Flag(nameof(texture.WorldPanning), texture.WorldPanning)
 			.Flag(nameof(texture.NoDecals), texture.NoDecals);
@@ -53,17 +50,12 @@ public static class TexturesWriter
 				.Flag(nameof(patch.FlipX), patch.FlipX)
 				.Flag(nameof(patch.FlipY), patch.FlipY)
 				.Flag(nameof(patch.UseOffsets), patch.UseOffsets)
-				.OptionalLine(
-					nameof(patch.Rotate),
-					patch.Rotate,
-					PatchRotation.None,
-					rotation => ((int)rotation).ToString()
+				.OptionalLine(nameof(patch.Rotate), patch.Rotate, PatchRotation.None, rotation =>
+					((int)rotation).ToString()
 				)
 				.OptionalLine(nameof(patch.Translation), patch.Translation, FormatTranslation)
-				.OptionalLine(
-					nameof(patch.Blend),
-					patch.Blend,
-					blend => "\"" + blend.Color + "\"" + (blend.Alpha.HasValue ? $", {blend.Alpha}" : string.Empty)
+				.OptionalLine(nameof(patch.Blend), patch.Blend, blend =>
+					"\"" + blend.Color + "\"" + (blend.Alpha.HasValue ? $", {blend.Alpha}" : string.Empty)
 				)
 				.OptionalLine(nameof(patch.Alpha), patch.Alpha, 1)
 				.OptionalLine(nameof(patch.Style), patch.Style, RenderStyle.Copy, style => style.ToString())

@@ -192,18 +192,15 @@ sealed class Program
 		Directory.CreateDirectory(outputPath!);
 
 		using var progress = new ProgressBar(allFiles.Length, "Converting images...");
-		Parallel.ForEach(
-			allFiles,
-			mapPath =>
-			{
-				var imagePath = Path.Combine(outputPath, Path.GetFileNameWithoutExtension(mapPath) + ".png");
-				var metaMap = MetaMap.Load(mapPath);
+		Parallel.ForEach(allFiles, mapPath =>
+		{
+			var imagePath = Path.Combine(outputPath, Path.GetFileNameWithoutExtension(mapPath) + ".png");
+			var metaMap = MetaMap.Load(mapPath);
 
-				MetaMapImageExporter.Export(metaMap, MapPalette.Full, imagePath, scale: 4);
-				// ReSharper disable once AccessToDisposedClosure
-				progress.Tick();
-			}
-		);
+			MetaMapImageExporter.Export(metaMap, MapPalette.Full, imagePath, scale: 4);
+			// ReSharper disable once AccessToDisposedClosure
+			progress.Tick();
+		});
 	}
 
 	private static void ReexportGoodMetaMapsToImages(string pathForGoodImages, string metaMapPath, string outputPath)
@@ -357,30 +354,27 @@ sealed class Program
 		var filesToGoThrough = Directory.GetFiles(inputPath, "*.metamap", SearchOption.AllDirectories);
 
 		using var progress = new ProgressBar(filesToGoThrough.Length, "Duplicating maps...");
-		Parallel.ForEach(
-			filesToGoThrough,
-			metaMapPath =>
-			{
-				var map = MetaMap.Load(metaMapPath);
+		Parallel.ForEach(filesToGoThrough, metaMapPath =>
+		{
+			var map = MetaMap.Load(metaMapPath);
 
-				map.Mirror().Save(MutateFileName(metaMapPath, "m"));
+			map.Mirror().Save(MutateFileName(metaMapPath, "m"));
 
-				var rotated90 = map.Rotate90();
-				rotated90.Save(MutateFileName(metaMapPath, "r1"));
-				rotated90.Mirror().Save(MutateFileName(metaMapPath, "r1m"));
+			var rotated90 = map.Rotate90();
+			rotated90.Save(MutateFileName(metaMapPath, "r1"));
+			rotated90.Mirror().Save(MutateFileName(metaMapPath, "r1m"));
 
-				var rotated180 = rotated90.Rotate90();
-				rotated180.Save(MutateFileName(metaMapPath, "r2"));
-				rotated180.Mirror().Save(MutateFileName(metaMapPath, "r2m"));
+			var rotated180 = rotated90.Rotate90();
+			rotated180.Save(MutateFileName(metaMapPath, "r2"));
+			rotated180.Mirror().Save(MutateFileName(metaMapPath, "r2m"));
 
-				var rotated270 = rotated180.Rotate90();
-				rotated270.Save(MutateFileName(metaMapPath, "r3"));
-				rotated270.Mirror().Save(MutateFileName(metaMapPath, "r3m"));
+			var rotated270 = rotated180.Rotate90();
+			rotated270.Save(MutateFileName(metaMapPath, "r3"));
+			rotated270.Mirror().Save(MutateFileName(metaMapPath, "r3m"));
 
-				// ReSharper disable once AccessToDisposedClosure
-				progress.Tick();
-			}
-		);
+			// ReSharper disable once AccessToDisposedClosure
+			progress.Tick();
+		});
 	}
 
 	public static void TestMapNameComparer()

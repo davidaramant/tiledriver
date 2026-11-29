@@ -36,9 +36,8 @@ public static class CellBoardExtensions
 			.Where(area => area.Area > 64)
 			.ToArray();
 
-		return new CellBoard(
-			board.Dimensions,
-			pos => aliveAreas.Any(a => a.Contains(pos)) ? CellType.Alive : CellType.Dead
+		return new CellBoard(board.Dimensions, pos =>
+			aliveAreas.Any(a => a.Contains(pos)) ? CellType.Alive : CellType.Dead
 		);
 	}
 
