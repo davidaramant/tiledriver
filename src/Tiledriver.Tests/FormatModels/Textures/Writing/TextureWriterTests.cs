@@ -3,13 +3,12 @@ using System.Text;
 using Shouldly;
 using Tiledriver.FormatModels.Textures;
 using Tiledriver.FormatModels.Textures.Writing;
-using Xunit;
 
 namespace Tiledriver.Tests.FormatModels.Textures.Writing;
 
 public sealed class TextureWriterTests
 {
-	[Fact]
+	[Test]
 	public void ShouldWriteLadderTexture()
 	{
 		var texture = new CompositeTexture(
@@ -52,7 +51,7 @@ public sealed class TextureWriterTests
 		actual.ShouldBe(expected);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldWriteExampleTexture2()
 	{
 		var texture = new CompositeTexture(
@@ -82,7 +81,7 @@ public sealed class TextureWriterTests
 		actual.ShouldBe(expected);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldWriteTextureOffset()
 	{
 		var texture = new CompositeTexture(
@@ -100,7 +99,7 @@ public sealed class TextureWriterTests
 		actual.ShouldBe(expected);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldWritePredefinedTranslation()
 	{
 		var texture = new CompositeTexture(
@@ -125,7 +124,7 @@ public sealed class TextureWriterTests
 		actual.ShouldBe(expected);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldWriteCustomTranslation()
 	{
 		var texture = new CompositeTexture(
@@ -150,7 +149,7 @@ public sealed class TextureWriterTests
 		actual.ShouldBe(expected);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldWriteDesaturateTranslation()
 	{
 		var texture = new CompositeTexture(
@@ -175,7 +174,7 @@ public sealed class TextureWriterTests
 		actual.ShouldBe(expected);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldNotWritePatchParentsIfNoContent()
 	{
 		var texture = new CompositeTexture("Name", 10, 10, Patches: [new Patch("Name2", 0, 0)]);

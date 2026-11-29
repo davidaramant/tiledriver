@@ -1,15 +1,14 @@
 using Shouldly;
 using Tiledriver.LevelGeometry;
 using Tiledriver.Utils.ConnectedComponentLabeling;
-using Xunit;
 
 namespace Tiledriver.Tests.Utils.ConnectedComponentLabeling;
 
 public class ConnectedAreaTests
 {
-	[Theory]
-	[InlineData(0)]
-	[InlineData(1)]
+	[Test]
+	[Arguments(0)]
+	[Arguments(1)]
 	public void ShouldTrimArea(int border)
 	{
 		var area = new ConnectedArea([new(11, 11), new(12, 11), new(12, 12)]);
@@ -20,7 +19,7 @@ public class ConnectedAreaTests
 		trimmed.ShouldBe([new(0 + border, 0 + border), new(1 + border, 0 + border), new(1 + border, 1 + border)]);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldMovePointsOutWhenNewBorderIsLarger()
 	{
 		var area = new ConnectedArea([new(0, 0), new(1, 0), new(1, 1)]);

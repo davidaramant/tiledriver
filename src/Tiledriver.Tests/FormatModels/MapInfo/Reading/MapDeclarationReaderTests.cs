@@ -1,20 +1,19 @@
 using Moq;
 using Tiledriver.FormatModels;
 using Tiledriver.FormatModels.MapInfo.Reading;
-using Xunit;
 
 namespace Tiledriver.Tests.FormatModels.MapInfo.Reading;
 
 public sealed class MapDeclarationReaderTests
 {
-	[Fact]
+	[Test]
 	public void ShouldParseWolfCommonMapInfo()
 	{
 		using var stream = TestFile.MapInfo.wolfcommon;
 		var lookup = MapDeclarationReader.Read(stream, Mock.Of<IResourceProvider>());
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldParseWolf3DMapInfo()
 	{
 		var mockProvider = new Mock<IResourceProvider>();
@@ -25,7 +24,7 @@ public sealed class MapDeclarationReaderTests
 		var lookup = MapDeclarationReader.Read(stream, mockProvider.Object);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldParseSpearMapInfo()
 	{
 		var mockProvider = new Mock<IResourceProvider>();

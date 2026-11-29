@@ -1,13 +1,12 @@
 using Shouldly;
 using Tiledriver.LevelGeometry.CaveGeneration.Doom;
 using Tiledriver.LevelGeometry.CaveGeneration.Doom.SquareModel;
-using Xunit;
 
 namespace Tiledriver.Tests.LevelGeometry.CaveGeneration.Doom;
 
 public sealed class SquareSegmentSectorsTests
 {
-	[Fact]
+	[Test]
 	public void ShouldDetermineFrontIfBottomIsOutsideLevel()
 	{
 		var inside = new SectorDescription(HeightLevel: 0);
@@ -36,7 +35,7 @@ public sealed class SquareSegmentSectorsTests
 		right.Right.ShouldBe(SquarePoint.Center);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldDetermineFrontIfTopIsOutsideLevel()
 	{
 		var inside = new SectorDescription(HeightLevel: 0);
@@ -65,7 +64,7 @@ public sealed class SquareSegmentSectorsTests
 		right.Right.ShouldBe(SquarePoint.RightMiddle);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldDetermineFrontIfLeftIsOutsideLevel()
 	{
 		var inside = new SectorDescription(HeightLevel: 0);

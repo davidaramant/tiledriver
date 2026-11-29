@@ -1,12 +1,11 @@
 using Shouldly;
 using Tiledriver.FormatModels.GameMaps;
-using Xunit;
 
 namespace Tiledriver.Tests.FormatModels.GameMaps;
 
 public sealed class ExpanderTests
 {
-	[Fact]
+	[Test]
 	public void ShouldPassThroughRlewBytesWithNoMarker()
 	{
 		var input = Enumerable.Repeat<byte>(0xFF, 40).ToArray();
@@ -14,7 +13,7 @@ public sealed class ExpanderTests
 		expanded.ShouldBe(input, "array should not have been mutated");
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldExpandASimpleRlewSubstitution()
 	{
 		var input = new byte[] { 0xCD, 0xAB, 0x08, 0x00, 0xFF, 0xFF };
@@ -23,7 +22,7 @@ public sealed class ExpanderTests
 		expanded.ShouldBe(expected, "array should have been expanded");
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldExpandRlewWithPrefix()
 	{
 		var input = new byte[] { 0x1A, 0x2B, 0xCD, 0xAB, 0x08, 0x00, 0xFF, 0xFF };
@@ -34,7 +33,7 @@ public sealed class ExpanderTests
 		expanded.ShouldBe(expected, "array should have been expanded");
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldExpandRlewWithAppendix()
 	{
 		var input = new byte[] { 0xCD, 0xAB, 0x08, 0x00, 0xFF, 0xFF, 0x1A, 0x2B };
@@ -43,7 +42,7 @@ public sealed class ExpanderTests
 		expanded.ShouldBe(expected, "array should have been expanded");
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldExpandMultipleRlewSections()
 	{
 		var input = new byte[]
@@ -78,7 +77,7 @@ public sealed class ExpanderTests
 		expanded.ShouldBe(expected, "array should have been expanded");
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldUnCarmackSimpleData()
 	{
 		var input = new byte[] { 0x08, 0x00, 0x00, 0x20, 0xCD, 0xAB, 0x00, 0x10, 0x00, 0x00 };

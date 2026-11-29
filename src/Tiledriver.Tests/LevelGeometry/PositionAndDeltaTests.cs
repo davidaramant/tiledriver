@@ -1,12 +1,11 @@
 using Shouldly;
 using Tiledriver.LevelGeometry;
-using Xunit;
 
 namespace Tiledriver.Tests.LevelGeometry;
 
 public sealed class PositionAndDeltaTests
 {
-	[Fact]
+	[Test]
 	public void ShouldCreateDelta()
 	{
 		var p1 = new Position(1, 2);
@@ -18,7 +17,7 @@ public sealed class PositionAndDeltaTests
 		p3.ShouldBe(p2);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldManipulateDelta()
 	{
 		var d1 = new PositionDelta(10, 12);

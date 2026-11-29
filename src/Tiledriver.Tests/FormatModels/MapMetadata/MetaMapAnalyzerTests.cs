@@ -3,13 +3,12 @@ using Shouldly;
 using Tiledriver.FormatModels.MapMetadata;
 using Tiledriver.FormatModels.Uwmf;
 using Tiledriver.GameInfo.Wolf3D;
-using Xunit;
 
 namespace Tiledriver.Tests.FormatModels.MapMetadata;
 
 public sealed class MetaMapAnalyzerTests
 {
-	[Fact]
+	[Test]
 	public void ShouldAnalyzeSimpleRoom()
 	{
 		//    0   1   2   3   4   5   6   7   8   9   0
@@ -32,7 +31,7 @@ public sealed class MetaMapAnalyzerTests
 		AssertMapAnalyzedCorrectly(level, expectedOutput);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldHandleStackedDoors()
 	{
 		//    0   1   2   3   4   5   6   7   8   9   0
@@ -67,7 +66,7 @@ public sealed class MetaMapAnalyzerTests
 		AssertMapAnalyzedCorrectly(level, expectedOutput);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldHandleStackedPushwalls()
 	{
 		//    0   1   2   3   4   5   6   7   8   9   0
@@ -103,7 +102,7 @@ public sealed class MetaMapAnalyzerTests
 		AssertMapAnalyzedCorrectly(level, expectedOutput);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldHandlePushwallsAfterDoors()
 	{
 		//    0   1   2   3   4   5   6   7   8   9   0
@@ -139,7 +138,7 @@ public sealed class MetaMapAnalyzerTests
 		AssertMapAnalyzedCorrectly(level, expectedOutput);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldHandleFreeStandingPushwalls()
 	{
 		//    0   1   2   3   4   5   6

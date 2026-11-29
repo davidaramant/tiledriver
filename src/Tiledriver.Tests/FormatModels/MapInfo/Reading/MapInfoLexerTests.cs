@@ -1,12 +1,11 @@
 using System.Text;
 using Tiledriver.FormatModels.MapInfo.Reading;
-using Xunit;
 
 namespace Tiledriver.Tests.FormatModels.MapInfo.Reading;
 
 public sealed class MapInfoLexerTests
 {
-	[Fact]
+	[Test]
 	public void ShouldLexWolfCommonMapInfoTestFile()
 	{
 		using var stream = TestFile.MapInfo.wolfcommon;
@@ -15,7 +14,7 @@ public sealed class MapInfoLexerTests
 		var result = lexer.Scan().ToArray();
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldLexWolf3DMapInfoTestFile()
 	{
 		using var stream = TestFile.MapInfo.wolf3d;
@@ -24,7 +23,7 @@ public sealed class MapInfoLexerTests
 		var result = lexer.Scan().ToArray();
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldLexSpearMapInfoTestFile()
 	{
 		using var stream = TestFile.MapInfo.spear;

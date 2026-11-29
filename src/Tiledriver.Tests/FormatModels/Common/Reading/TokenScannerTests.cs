@@ -1,15 +1,14 @@
 using Shouldly;
 using Tiledriver.FormatModels.Common.Reading;
-using Xunit;
 
 namespace Tiledriver.Tests.FormatModels.Common.Reading;
 
 public sealed class TokenScannerTests
 {
-	[Theory]
-	[InlineData("0", 0)]
-	[InlineData("-123", -123)]
-	[InlineData("0x1234", 0x1234)]
+	[Test]
+	[Arguments("0", 0)]
+	[Arguments("-123", -123)]
+	[Arguments("0x1234", 0x1234)]
 	public void ShouldLexInteger(string input, int expected)
 	{
 		var tokens = Scan(input);
@@ -17,9 +16,9 @@ public sealed class TokenScannerTests
 		tokens[0].ShouldBeOfType<IntegerToken>().Value.ShouldBe(expected);
 	}
 
-	[Theory]
-	[InlineData("0.", 0d)]
-	[InlineData("1.23", 1.23)]
+	[Test]
+	[Arguments("0.", 0d)]
+	[Arguments("1.23", 1.23)]
 	public void ShouldLexFloat(string input, double expected)
 	{
 		var tokens = Scan(input);
@@ -27,9 +26,9 @@ public sealed class TokenScannerTests
 		tokens[0].ShouldBeOfType<FloatToken>().Value.ShouldBe(expected);
 	}
 
-	[Theory]
-	[InlineData("true", true)]
-	[InlineData("false", false)]
+	[Test]
+	[Arguments("true", true)]
+	[Arguments("false", false)]
 	public void ShouldLexBoolean(string input, bool expected)
 	{
 		var tokens = Scan(input);
@@ -37,9 +36,9 @@ public sealed class TokenScannerTests
 		tokens[0].ShouldBeOfType<BooleanToken>().Value.ShouldBe(expected);
 	}
 
-	[Theory]
-	[InlineData("\"\"", "")]
-	[InlineData("\"Some value 123 _\"", "Some value 123 _")]
+	[Test]
+	[Arguments("\"\"", "")]
+	[Arguments("\"Some value 123 _\"", "Some value 123 _")]
 	public void ShouldLexString(string input, string expected)
 	{
 		var tokens = Scan(input);
@@ -47,7 +46,7 @@ public sealed class TokenScannerTests
 		tokens[0].ShouldBeOfType<StringToken>().Value.ShouldBe(expected);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldLexNewLinesWhenEnabled()
 	{
 		var tokens = Scan("blockName\n{\n}\n", new TokenScannerOptions(ReportNewlines: true));
@@ -56,7 +55,7 @@ public sealed class TokenScannerTests
 		tokens[3].ShouldBeOfType<NewLineToken>();
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldLexDollarIdentifiersWhenEnabled()
 	{
 		var tokens = Scan("$id", new TokenScannerOptions(AllowDollarIdentifiers: true));
@@ -64,7 +63,7 @@ public sealed class TokenScannerTests
 		tokens[0].ShouldBeOfType<IdentifierToken>().Id.ToLower().ShouldBe("$id");
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldLexPipesWhenEnabled()
 	{
 		var tokens = Scan("|", new TokenScannerOptions(AllowPipes: true));
@@ -72,7 +71,7 @@ public sealed class TokenScannerTests
 		tokens[0].ShouldBeOfType<PipeToken>();
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldInternRepeatedIdentifiersIgnoringCase()
 	{
 		var tokens = Scan("Repeat repeat");
@@ -84,7 +83,7 @@ public sealed class TokenScannerTests
 		ReferenceEquals((string)first.Id, (string)second.Id).ShouldBeTrue();
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldInternRepeatedStringsWithSameCasing()
 	{
 		var tokens = Scan("\"repeat\" \"repeat\"");

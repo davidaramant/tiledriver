@@ -5,13 +5,12 @@ using Tiledriver.FormatModels.Common;
 using Tiledriver.FormatModels.Common.Reading;
 using Tiledriver.FormatModels.Udmf.Reading;
 using Tiledriver.FormatModels.Udmf.Writing;
-using Xunit;
 
 namespace Tiledriver.Tests.FormatModels.Udmf.Reading;
 
 public sealed class UdmfParserTests
 {
-	[Fact]
+	[Test]
 	public void ShouldParseTopLevelAssignmentsFromFakeLexer()
 	{
 		var lexer = new FakeLexer(
@@ -33,7 +32,7 @@ public sealed class UdmfParserTests
 		result.Vertices.ShouldBeEmpty();
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldParseVertexBlockFromFakeLexer()
 	{
 		var lexer = new FakeLexer(
@@ -61,7 +60,7 @@ public sealed class UdmfParserTests
 		result.Vertices[0].Y.ShouldBe(25.5);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldRejectDuplicateFieldDefinitions()
 	{
 		var lexer = new FakeLexer(
@@ -90,7 +89,7 @@ public sealed class UdmfParserTests
 		exception.Message.ShouldContain("Duplicate field definition found: x");
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldRejectUnknownBlockNames()
 	{
 		var lexer = new FakeLexer(
@@ -107,7 +106,7 @@ public sealed class UdmfParserTests
 		exception.Message.ShouldBe("Unknown block: unknown");
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldHandleParsingDemoMap()
 	{
 		var map = DemoMap.Create();

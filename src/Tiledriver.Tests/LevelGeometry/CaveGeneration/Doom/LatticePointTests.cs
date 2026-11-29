@@ -1,13 +1,12 @@
 using Shouldly;
 using Tiledriver.LevelGeometry;
 using Tiledriver.LevelGeometry.CaveGeneration.Doom.SquareModel;
-using Xunit;
 
 namespace Tiledriver.Tests.LevelGeometry.CaveGeneration.Doom;
 
 public sealed class LatticePointTests
 {
-	[Fact]
+	[Test]
 	public void ShouldNormalizeBottomMiddlePoint()
 	{
 		var below = new LatticePoint(new Position(0, 0), SquarePoint.TopMiddle);
@@ -16,7 +15,7 @@ public sealed class LatticePointTests
 		below.ShouldBe(above);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldNormalizeRightMiddlePoint()
 	{
 		var rightMiddleBefore = new LatticePoint(new Position(0, 0), SquarePoint.RightMiddle);

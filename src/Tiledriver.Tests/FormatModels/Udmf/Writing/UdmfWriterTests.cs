@@ -3,13 +3,12 @@ using System.Text;
 using Shouldly;
 using Tiledriver.FormatModels.Udmf;
 using Tiledriver.FormatModels.Udmf.Writing;
-using Xunit;
 
 namespace Tiledriver.Tests.FormatModels.Udmf.Writing;
 
 public sealed class UdmfWriterTests
 {
-	[Fact]
+	[Test]
 	public void ShouldFormatMapNicely()
 	{
 		var map = new MapData(

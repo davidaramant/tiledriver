@@ -2,13 +2,12 @@ using Shouldly;
 using Tiledriver.LevelGeometry;
 using Tiledriver.LevelGeometry.CaveGeneration.Doom;
 using Tiledriver.LevelGeometry.CaveGeneration.Doom.SquareModel;
-using Xunit;
 
 namespace Tiledriver.Tests.LevelGeometry.CaveGeneration.Doom;
 
 public sealed class SectorEdgeGraphTests
 {
-	[Fact]
+	[Test]
 	public void ShouldConnectTwoEdges()
 	{
 		var graph = SectorEdgeGraph.FromEdges([
@@ -30,7 +29,7 @@ public sealed class SectorEdgeGraphTests
 		graph.GetEdgesConnectedTo(new LatticePoint(Position.Origin, SquarePoint.RightMiddle)).Count().ShouldBe(2);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldSimplifyHorizontalEdges()
 	{
 		var graph = SectorEdgeGraph.FromEdges([
@@ -68,7 +67,7 @@ public sealed class SectorEdgeGraphTests
 		edge.End.ShouldBe(new LatticePoint(new Position(1, 0), SquarePoint.RightMiddle));
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldSimplifyVerticalEdges()
 	{
 		var graph = SectorEdgeGraph.FromEdges([
@@ -106,7 +105,7 @@ public sealed class SectorEdgeGraphTests
 		edge.End.ShouldBe(new LatticePoint(new Position(0, -1), SquarePoint.BottomMiddle));
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldSimplifyPositiveSlopedEdges()
 	{
 		var graph = SectorEdgeGraph.FromEdges([

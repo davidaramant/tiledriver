@@ -28,6 +28,7 @@
 		<PackageVersion Include="Shouldly" Version="4.3.0" />
 		<PackageVersion Include="SkiaSharp" Version="4.158.0" />
 		<PackageVersion Include="System.CommandLine" Version="3.0.0" />
+		<PackageVersion Include="TUnit" Version="1.88.2" />
 		<PackageVersion Include="xunit" Version="2.9.3" />
 		<PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1">
 			<PrivateAssets>all</PrivateAssets>

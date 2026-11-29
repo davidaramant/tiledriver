@@ -1,15 +1,16 @@
+using System.IO;
 using System.Text;
+using System.Threading.Tasks;
 using Tiledriver.DemoMaps.Wolf3D;
 using Tiledriver.FormatModels.Wad;
 using Tiledriver.FormatModels.Wad.StreamExtensions;
-using Xunit;
 
 namespace Tiledriver.Tests.FormatModels.Wad;
 
 public sealed class WadWriterTests
 {
-	[Fact]
-	public void ShouldCreateWadFile()
+	[Test]
+	public async Task ShouldCreateWadFile()
 	{
 		var fileInfo = new FileInfo(Path.GetTempFileName());
 		try
@@ -23,8 +24,8 @@ public sealed class WadWriterTests
 			WadWriter.SaveTo(lumps, fileInfo.FullName);
 
 			using var wad = WadReader.Read(fileInfo.FullName);
-			Assert.Equal(WadType.Pwad, wad.Type);
-			Assert.Equal(3, wad.Count);
+			await Assert.That(wad.Type).IsEqualTo(WadType.Pwad);
+			await Assert.That(wad.Count).IsEqualTo(3);
 		}
 		finally
 		{
@@ -35,8 +36,8 @@ public sealed class WadWriterTests
 		}
 	}
 
-	[Fact]
-	public void ShouldWriteRequestedIwadTypeWhenSavingToFile()
+	[Test]
+	public async Task ShouldWriteRequestedIwadTypeWhenSavingToFile()
 	{
 		var fileInfo = new FileInfo(Path.GetTempFileName());
 		try
@@ -44,7 +45,7 @@ public sealed class WadWriterTests
 			WadWriter.SaveTo([new Marker("START")], fileInfo.FullName, WadType.Iwad);
 
 			using var wad = WadReader.Read(fileInfo.FullName);
-			Assert.Equal(WadType.Iwad, wad.Type);
+			await Assert.That(wad.Type).IsEqualTo(WadType.Iwad);
 		}
 		finally
 		{
@@ -55,46 +56,50 @@ public sealed class WadWriterTests
 		}
 	}
 
-	[Fact]
-	public void ShouldWriteRequestedIwadTypeWhenWritingToStream()
+	[Test]
+	public async Task ShouldWriteRequestedIwadTypeWhenWritingToStream()
 	{
 		using var stream = new MemoryStream();
 
 		WadWriter.WriteTo([new Marker("START")], stream, WadType.Iwad);
 
 		stream.Position = 0;
-		Assert.Equal("IWAD", stream.ReadText(4));
+		await Assert.That(stream.ReadText(4)).IsEqualTo("IWAD");
 	}
 
-	[Fact]
-	public void ShouldWriteExpectedDirectoryMetadata()
+	[Test]
+	public async Task ShouldWriteExpectedDirectoryMetadata()
 	{
 		using var stream = new MemoryStream();
 
-		WadWriter.WriteTo([new DataLump("DATA", new byte[] { 1, 2, 3 }), new Marker("END")], stream);
+		WadWriter.WriteTo([new DataLump("DATA", [1, 2, 3]), new Marker("END")], stream);
 
 		stream.Position = 0;
-		Assert.Equal("PWAD", stream.ReadText(4));
-		Assert.Equal(2, stream.ReadInt());
-		Assert.Equal(15, stream.ReadInt());
-		Assert.Equal(new byte[] { 1, 2, 3 }, ReadBytes(stream, 3));
-		Assert.Equal(12, stream.ReadInt());
-		Assert.Equal(3, stream.ReadInt());
-		Assert.Equal("DATA", Encoding.ASCII.GetString(ReadBytes(stream, LumpName.MaxLength)).TrimEnd('\0'));
-		Assert.Equal(15, stream.ReadInt());
-		Assert.Equal(0, stream.ReadInt());
-		Assert.Equal("END", Encoding.ASCII.GetString(ReadBytes(stream, LumpName.MaxLength)).TrimEnd('\0'));
+		await Assert.That(stream.ReadText(4)).IsEqualTo("PWAD");
+		await Assert.That(stream.ReadInt()).IsEqualTo(2);
+		await Assert.That(stream.ReadInt()).IsEqualTo(15);
+		await Assert.That(ReadBytes(stream, 3)).IsEquivalentTo(new byte[] { 1, 2, 3 });
+		await Assert.That(stream.ReadInt()).IsEqualTo(12);
+		await Assert.That(stream.ReadInt()).IsEqualTo(3);
+		await Assert
+			.That(Encoding.ASCII.GetString(ReadBytes(stream, LumpName.MaxLength)).TrimEnd('\0'))
+			.IsEqualTo("DATA");
+		await Assert.That(stream.ReadInt()).IsEqualTo(15);
+		await Assert.That(stream.ReadInt()).IsEqualTo(0);
+		await Assert
+			.That(Encoding.ASCII.GetString(ReadBytes(stream, LumpName.MaxLength)).TrimEnd('\0'))
+			.IsEqualTo("END");
 	}
 
-	[Theory]
-	[InlineData("")]
-	[InlineData(" ")]
+	[Test]
+	[Arguments("")]
+	[Arguments(" ")]
 	public void ShouldRejectBlankFilePath(string filePath)
 	{
 		Assert.Throws<ArgumentException>(() => WadWriter.SaveTo([], filePath));
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldRejectNonWritableStream()
 	{
 		using var stream = new NonWritableMemoryStream();
@@ -102,7 +107,7 @@ public sealed class WadWriterTests
 		Assert.Throws<ArgumentException>(() => WadWriter.WriteTo([], stream));
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldRejectNonSeekableStream()
 	{
 		using var stream = new NonSeekableMemoryStream();

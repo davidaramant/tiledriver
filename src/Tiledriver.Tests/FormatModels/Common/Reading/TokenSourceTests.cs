@@ -3,13 +3,12 @@ using Shouldly;
 using Tiledriver.FormatModels;
 using Tiledriver.FormatModels.Common;
 using Tiledriver.FormatModels.Common.Reading;
-using Xunit;
 
 namespace Tiledriver.Tests.FormatModels.Common.Reading;
 
 public sealed class TokenSourceTests
 {
-	[Fact]
+	[Test]
 	public void ShouldReturnAllTokensInNormalFile()
 	{
 		var tokens = new Token[]
@@ -27,7 +26,7 @@ public sealed class TokenSourceTests
 		actualTokens.ShouldBe(tokens);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldHandleIncludeStatement()
 	{
 		var firstFileTokens = new Token[]

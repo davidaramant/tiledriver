@@ -1,16 +1,16 @@
+using System.IO;
 using Shouldly;
 using Tiledriver.DemoMaps.Wolf3D;
 using Tiledriver.FormatModels.Uwmf.Reading;
 using Tiledriver.FormatModels.Wad;
 using Tiledriver.FormatModels.Wad.StreamExtensions;
 using Tiledriver.Tests.FormatModels.Uwmf.Reading;
-using Xunit;
 
 namespace Tiledriver.Tests.FormatModels.Wad;
 
 public sealed class WadReaderTests
 {
-	[Fact]
+	[Test]
 	public void ShouldReadCreatedWadFile()
 	{
 		var fileInfo = new FileInfo(Path.GetTempFileName());
@@ -44,7 +44,7 @@ public sealed class WadReaderTests
 		}
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldReturnEmptyBytesForMarkerLump()
 	{
 		using var stream = BuildWad("PWAD", 12, [(0, 0, Name("MARKER"))], []);
@@ -54,7 +54,7 @@ public sealed class WadReaderTests
 		ReadAllBytes(wad[0].GetData()).ShouldBeEmpty();
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldSupportAliasedOffsets()
 	{
 		using var stream = BuildWad("PWAD", 12, [(44, 4, Name("ONE")), (44, 4, Name("TWO"))], [1, 2, 3, 4]);
@@ -64,7 +64,7 @@ public sealed class WadReaderTests
 		ReadAllBytes(wad[1].GetData()).ShouldBe([1, 2, 3, 4]);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldSupportOverlappingOffsets()
 	{
 		using var stream = BuildWad("PWAD", 12, [(44, 4, Name("ONE")), (46, 4, Name("TWO"))], [1, 2, 3, 4, 5, 6]);
@@ -74,7 +74,7 @@ public sealed class WadReaderTests
 		ReadAllBytes(wad[1].GetData()).ShouldBe([3, 4, 5, 6]);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldReadDirectoryThatAppearsBeforeLumpData()
 	{
 		using var stream = new MemoryStream();
@@ -93,7 +93,7 @@ public sealed class WadReaderTests
 		ReadAllBytes(wad[0].GetData()).ShouldBe([9, 8, 7, 6]);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldAllowTrailingBytesAfterDirectory()
 	{
 		using var stream = new MemoryStream();
@@ -112,7 +112,7 @@ public sealed class WadReaderTests
 		ReadAllBytes(wad[0].GetData()).ShouldBe([5, 4, 3, 2]);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldStopNameAtFirstNulAndPreserveCase()
 	{
 		using var stream = new MemoryStream();
@@ -129,7 +129,7 @@ public sealed class WadReaderTests
 		wad[0].Name.ShouldBe(new LumpName("Ab"));
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldLeaveStreamOpenWhenRequested()
 	{
 		using var stream = BuildWad("PWAD", 12, [(0, 0, Name("MARKER"))], []);
@@ -143,7 +143,7 @@ public sealed class WadReaderTests
 		stream.ReadByte().ShouldBe((int)'P');
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldDisposeStreamByDefault()
 	{
 		var stream = BuildWad("PWAD", 12, [(0, 0, Name("MARKER"))], []);
@@ -156,7 +156,7 @@ public sealed class WadReaderTests
 		Assert.Throws<ObjectDisposedException>(() => _ = stream.Position);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldRejectInvalidHeader()
 	{
 		using var stream = BuildWad("NOPE", 12, [(0, 0, Name("MARKER"))], []);
@@ -164,7 +164,7 @@ public sealed class WadReaderTests
 		Assert.Throws<InvalidWadFileException>(() => WadReader.Read(stream, leaveOpen: true));
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldRejectUnreadableStream()
 	{
 		using var stream = new NonReadableMemoryStream();
@@ -172,7 +172,7 @@ public sealed class WadReaderTests
 		Assert.Throws<ArgumentException>(() => WadReader.Read(stream, leaveOpen: true));
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldRejectUnseekableStream()
 	{
 		using var stream = new NonSeekableMemoryStream();
@@ -180,7 +180,7 @@ public sealed class WadReaderTests
 		Assert.Throws<ArgumentException>(() => WadReader.Read(stream, leaveOpen: true));
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldRejectDirectoryOutsideFile()
 	{
 		using var stream = new MemoryStream();
@@ -192,7 +192,7 @@ public sealed class WadReaderTests
 		Assert.Throws<InvalidWadFileException>(() => WadReader.Read(stream, leaveOpen: true));
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldRejectLumpRangeOutsideFile()
 	{
 		using var stream = new MemoryStream();
@@ -207,7 +207,7 @@ public sealed class WadReaderTests
 		Assert.Throws<InvalidWadFileException>(() => WadReader.Read(stream, leaveOpen: true));
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldRejectDataAccessAfterReaderDisposed()
 	{
 		var stream = BuildWad("PWAD", 12, [(28, 4, Name("DATA"))], [1, 2, 3, 4]);
@@ -220,7 +220,7 @@ public sealed class WadReaderTests
 		Assert.Throws<ObjectDisposedException>(() => ReadAllBytes(lumpStream));
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldExposeBoundedStreamLengthAndSeekWithinLump()
 	{
 		using var stream = BuildWad("PWAD", 12, [(28, 4, Name("DATA"))], [1, 2, 3, 4]);

@@ -6,13 +6,12 @@ using Tiledriver.FormatModels.Common.Reading;
 using Tiledriver.FormatModels.Udmf.Reading;
 using Tiledriver.FormatModels.Uwmf.Reading;
 using Tiledriver.FormatModels.Uwmf.Writing;
-using Xunit;
 
 namespace Tiledriver.Tests.FormatModels.Uwmf.Reading;
 
 public sealed class UwmfParserTests
 {
-	[Fact]
+	[Test]
 	public void ShouldParseTopLevelAssignmentsFromFakeLexer()
 	{
 		var lexer = new FakeUwmfLexer(
@@ -54,7 +53,7 @@ public sealed class UwmfParserTests
 		result.PlaneMaps.ShouldBeEmpty();
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldParseTileBlockFromFakeLexer()
 	{
 		var lexer = CreateMinimalMapLexer(
@@ -88,7 +87,7 @@ public sealed class UwmfParserTests
 		result.Tiles[0].TextureSouth.Name.ShouldBe("SOUTH");
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldParsePlaneMapFromFakeLexer()
 	{
 		var lexer = CreateMinimalMapLexer(
@@ -125,7 +124,7 @@ public sealed class UwmfParserTests
 		result.PlaneMaps[0][1].Tag.ShouldBe(7);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldRejectDuplicateFieldDefinitions()
 	{
 		var lexer = CreateMinimalMapLexer(
@@ -158,7 +157,7 @@ public sealed class UwmfParserTests
 		exception.Message.ShouldContain("Duplicate field definition found: textureEast");
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldHandleParsingDemoMap()
 	{
 		var map = ThingDemoMap.Create();
@@ -174,7 +173,7 @@ public sealed class UwmfParserTests
 		UwmfComparison.AssertEqual(result, map);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldHandleParsingTestFile()
 	{
 		using var stream = TestFile.Uwmf.TEXTMAP;

@@ -1,13 +1,12 @@
 using Shouldly;
 using Tiledriver.FormatModels.Common;
 using Tiledriver.FormatModels.Udmf.Reading;
-using Xunit;
 
 namespace Tiledriver.Tests.FormatModels.Udmf.Reading;
 
 public sealed class DirectLexerTests
 {
-	[Fact]
+	[Test]
 	public void TryReadIdentifierReportsLineAfterMultilineBlockComment()
 	{
 		using var reader = new StringReader("/* first line\nsecond line\n*/!");

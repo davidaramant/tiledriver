@@ -1,13 +1,12 @@
 using Shouldly;
 using SkiaSharp;
 using Tiledriver.FormatModels.Textures;
-using Xunit;
 
 namespace Tiledriver.Tests.FormatModels.Textures;
 
 public sealed class RenderedTextureTests
 {
-	[Fact]
+	[Test]
 	public void ShouldRenderTextureToStream()
 	{
 		using var stream = new MemoryStream();

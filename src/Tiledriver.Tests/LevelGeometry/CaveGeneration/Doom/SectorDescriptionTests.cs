@@ -1,19 +1,18 @@
 using Shouldly;
 using Tiledriver.LevelGeometry.CaveGeneration.Doom;
-using Xunit;
 
 namespace Tiledriver.Tests.LevelGeometry.CaveGeneration.Doom;
 
 public sealed class SectorDescriptionTests
 {
-	[Fact]
+	[Test]
 	public void ShouldIdentifyOutsideOfLevel()
 	{
 		SectorDescription.OutsideLevel.IsOutsideLevel.ShouldBeTrue();
 		new SectorDescription(HeightLevel: 2).IsOutsideLevel.ShouldBeFalse();
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldConsiderTheOutSideToBeLarger()
 	{
 		var d = new SectorDescription(HeightLevel: 2);
@@ -23,7 +22,7 @@ public sealed class SectorDescriptionTests
 		outside.ShouldBeGreaterThan(d);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldSortCorrectly()
 	{
 		var d1 = new SectorDescription(HeightLevel: 2);

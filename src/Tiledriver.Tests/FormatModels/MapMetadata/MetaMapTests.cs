@@ -1,12 +1,12 @@
+using System.IO;
 using Shouldly;
 using Tiledriver.FormatModels.MapMetadata;
-using Xunit;
 
 namespace Tiledriver.Tests.FormatModels.MapMetadata;
 
 public sealed class MetaMapTests
 {
-	[Fact]
+	[Test]
 	public void ShouldRoundTripMetaMap()
 	{
 		var numTypes = Enum.GetValues(typeof(TileType)).Length;

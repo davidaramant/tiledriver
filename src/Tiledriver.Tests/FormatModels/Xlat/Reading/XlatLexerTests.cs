@@ -1,12 +1,11 @@
 using System.Text;
 using Tiledriver.FormatModels.Xlat.Reading;
-using Xunit;
 
 namespace Tiledriver.Tests.FormatModels.Xlat.Reading;
 
 public sealed class XlatLexerTests
 {
-	[Fact]
+	[Test]
 	public void ShouldLexWolfXlatTestFile()
 	{
 		using var stream = TestFile.Xlat.wolf3d;
@@ -15,7 +14,7 @@ public sealed class XlatLexerTests
 		var result = lexer.Scan().ToArray();
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldLexSpearXlatTestFile()
 	{
 		using var stream = TestFile.Xlat.spear;

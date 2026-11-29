@@ -1,22 +1,21 @@
 using Shouldly;
 using Tiledriver.Extensions.Directions;
 using Tiledriver.LevelGeometry;
-using Xunit;
 
 namespace Tiledriver.Tests.Extensions;
 
 public sealed class DirectionExtensionTests
 {
-	[Theory]
-	[InlineData(0, 0, 3, 3, 2)] // Top Left
-	[InlineData(1, 0, 3, 3, 3)] // Top Middle
-	[InlineData(2, 0, 3, 3, 2)] // Top Right
-	[InlineData(0, 1, 3, 3, 3)] // Middle Left
-	[InlineData(1, 1, 3, 3, 4)] // Middle Middle
-	[InlineData(2, 1, 3, 3, 3)] // Middle Right
-	[InlineData(0, 2, 3, 3, 2)] // Bottom Left
-	[InlineData(1, 2, 3, 3, 3)] // Bottom Middle
-	[InlineData(2, 2, 3, 3, 2)] // Bottom Right
+	[Test]
+	[Arguments(0, 0, 3, 3, 2)] // Top Left
+	[Arguments(1, 0, 3, 3, 3)] // Top Middle
+	[Arguments(2, 0, 3, 3, 2)] // Top Right
+	[Arguments(0, 1, 3, 3, 3)] // Middle Left
+	[Arguments(1, 1, 3, 3, 4)] // Middle Middle
+	[Arguments(2, 1, 3, 3, 3)] // Middle Right
+	[Arguments(0, 2, 3, 3, 2)] // Bottom Left
+	[Arguments(1, 2, 3, 3, 3)] // Bottom Middle
+	[Arguments(2, 2, 3, 3, 2)] // Bottom Right
 	public void ShouldReturnValidAdjacentPoints(int x, int y, int width, int height, int expectedAdjacent)
 	{
 		var location = new Position(x, y);
@@ -25,7 +24,7 @@ public sealed class DirectionExtensionTests
 		location.GetAdjacentPoints(bounds, clockWise: false, start: Direction.East).Count().ShouldBe(expectedAdjacent);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldReturnPointsInDefaultOrder()
 	{
 		VerifyDirections(
@@ -35,7 +34,7 @@ public sealed class DirectionExtensionTests
 		);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldReturnPointsInReversedOrder()
 	{
 		VerifyDirections(
@@ -45,7 +44,7 @@ public sealed class DirectionExtensionTests
 		);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldGetDirectionsInCounterClockwiseOrder()
 	{
 		var actual = DirectionExtensions.GetDirections(start: Direction.North, clockWise: false).ToArray();
@@ -54,7 +53,7 @@ public sealed class DirectionExtensionTests
 		actual.ShouldBe(expected);
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldGetDirectionsInClockwiseOrder()
 	{
 		var actual = DirectionExtensions.GetDirections(start: Direction.North, clockWise: true).ToArray();

@@ -1,13 +1,12 @@
 using Tiledriver.DemoMaps.Doom;
 using Tiledriver.FormatModels.Udmf.Reading;
 using Tiledriver.FormatModels.Udmf.Writing;
-using Xunit;
 
 namespace Tiledriver.Tests.FormatModels.Udmf.Reading;
 
 public sealed class UdmfSemanticAnalyzerTests
 {
-	[Fact]
+	[Test]
 	public void ShouldRoundTripDemoMap()
 	{
 		var map = DemoMap.Create();

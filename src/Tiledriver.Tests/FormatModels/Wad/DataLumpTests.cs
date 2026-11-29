@@ -1,12 +1,12 @@
+using System.Threading.Tasks;
 using Tiledriver.FormatModels.Wad;
-using Xunit;
 
 namespace Tiledriver.Tests.FormatModels.Wad;
 
 public sealed class DataLumpTests
 {
-	[Fact]
-	public void ShouldCaptureBytesFromStream()
+	[Test]
+	public async Task ShouldCaptureBytesFromStream()
 	{
 		using var stream = new MemoryStream([1, 2, 3, 4]);
 
@@ -14,6 +14,6 @@ public sealed class DataLumpTests
 
 		using var output = new MemoryStream();
 		lump.WriteTo(output);
-		Assert.Equal(new byte[] { 1, 2, 3, 4 }, output.ToArray());
+		await Assert.That(output.ToArray()).IsEquivalentTo(new byte[] { 1, 2, 3, 4 });
 	}
 }

@@ -2,13 +2,12 @@ using System.Text;
 using Moq;
 using Tiledriver.FormatModels;
 using Tiledriver.FormatModels.Xlat.Reading;
-using Xunit;
 
 namespace Tiledriver.Tests.FormatModels.Xlat.Reading;
 
 public sealed class XlatParserTests
 {
-	[Fact]
+	[Test]
 	public void ShouldParseWolf3DXlat()
 	{
 		using var stream = TestFile.Xlat.wolf3d;
@@ -17,7 +16,7 @@ public sealed class XlatParserTests
 		var translator = XlatParser.Parse(lexer.Scan(), Mock.Of<IResourceProvider>());
 	}
 
-	[Fact]
+	[Test]
 	public void ShouldParseSpearXlat()
 	{
 		var mockProvider = new Mock<IResourceProvider>();

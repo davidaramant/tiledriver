@@ -2,13 +2,12 @@ using Shouldly;
 using Tiledriver.LevelGeometry;
 using Tiledriver.LevelGeometry.CaveGeneration.Doom;
 using Tiledriver.LevelGeometry.CaveGeneration.Doom.SquareModel;
-using Xunit;
 
 namespace Tiledriver.Tests.LevelGeometry.CaveGeneration.Doom;
 
 public sealed class SquareLayerTransitionTests
 {
-	[Fact]
+	[Test]
 	public void ShouldReturnCorrectHeightsForOutsideOfMap() =>
 		TestHeightLookup(
 			new Dictionary<Position, int> { },
@@ -25,7 +24,7 @@ public sealed class SquareLayerTransitionTests
 			}
 		);
 
-	[Fact]
+	[Test]
 	public void ShouldReturnCorrectHeightsForUniformHeights() =>
 		TestHeightLookup(
 			new Dictionary<Position, int>
@@ -48,7 +47,7 @@ public sealed class SquareLayerTransitionTests
 			}
 		);
 
-	[Fact]
+	[Test]
 	public void ShouldReturnCorrectHeightsForLeftUpperCorner() =>
 		TestHeightLookup(
 			new Dictionary<Position, int> { { new Position(0, 0), 0 } },
@@ -65,7 +64,7 @@ public sealed class SquareLayerTransitionTests
 			}
 		);
 
-	[Fact]
+	[Test]
 	public void ShouldReturnCorrectHeightsForUpperHalf() =>
 		TestHeightLookup(
 			new Dictionary<Position, int> { { new Position(0, 0), 0 }, { new Position(1, 0), 0 } },
