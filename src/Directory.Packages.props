@@ -6,15 +6,10 @@
 	<ItemGroup>
 		<PackageVersion Include="BenchmarkDotNet" Version="0.15.8" />
 		<PackageVersion Include="Castle.Core" Version="5.2.1" />
-		<PackageVersion Include="coverlet.collector" Version="10.1.1">
-			<PrivateAssets>all</PrivateAssets>
-			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-		</PackageVersion>
 		<PackageVersion Include="Functional.Maybe" Version="2.0.20" />
 		<PackageVersion Include="HsluvS" Version="1.0.1" />
 		<PackageVersion Include="Humanizer" Version="3.0.10" />
 		<PackageVersion Include="JetBrains.Annotations" Version="2026.2.0" />
-		<PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
 		<PackageVersion Include="MonoGame.Content.Builder.Task" Version="3.8.6.1" />
 		<PackageVersion Include="MonoGame.Framework.Native" Version="3.8.6.1" />
 		<PackageVersion Include="MonoGame.Runtime.Mac.Vulkan" Version="3.8.6.1" />
@@ -29,10 +24,5 @@
 		<PackageVersion Include="SkiaSharp" Version="4.158.0" />
 		<PackageVersion Include="System.CommandLine" Version="3.0.0" />
 		<PackageVersion Include="TUnit" Version="1.88.2" />
-		<PackageVersion Include="xunit" Version="2.9.3" />
-		<PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1">
-			<PrivateAssets>all</PrivateAssets>
-			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-		</PackageVersion>
 	</ItemGroup>
 </Project>
